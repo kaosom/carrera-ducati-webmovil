@@ -1,0 +1,238 @@
+/* =========================================================
+   POLÍTICA DE PRIVACIDAD / BASE - JUEGO TERMINADO
+   ========================================================= */
+
+.privacy {
+  width: 100%;
+  min-height: 100vh;
+  background: #ffffff;
+}
+
+/* Drawer container */
+.privacy__drawer-container {
+  height: 100vh;
+  background: #ffffff;
+}
+
+/* Drawer */
+.privacy__drawer {
+  width: 85vw;
+  max-width: 340px;
+  border-right: 0;
+}
+
+/* Contenido principal */
+.privacy__content {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+}
+
+/* Body: scroll interno */
+.privacy__body {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: #ffffff;
+
+  /* Importante: evita “brincos” por márgenes colapsados */
+  display: flex;
+  flex-direction: column;
+}
+
+/* Contenedor centrado */
+.privacy__inner {
+  width: 100%;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 0 15px 22px 15px;
+}
+
+/* =========================================================
+   TÍTULO
+   ========================================================= */
+
+.privacy__title {
+  border-top: 1px solid rgba(122, 122, 122, 0.12);
+  padding: 18px 0 14px 0;
+}
+
+.privacy__title-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.privacy__title-line {
+  width: 4px;
+  height: 28px;
+  background: #cd0000;
+  flex: 0 0 auto;
+}
+
+.privacy__title-text {
+  margin: 0;
+  font-family: Avenir-Bold, Avenir, sans-serif;
+  font-size: 20px;
+  letter-spacing: 0;
+  color: #000;
+  text-transform: uppercase;
+}
+
+/* =========================================================
+   FOOTER FULL WIDTH
+   ========================================================= */
+
+.privacy__footer {
+  width: 100%;
+  margin-top: auto;
+  /* clave: empuja footer al fondo cuando hay poco contenido */
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (min-width: 768px) {
+  .privacy__drawer {
+    width: 360px;
+  }
+
+  .privacy__inner {
+    max-width: 1040px;
+  }
+
+  .privacy__title-text {
+    font-size: 22px;
+  }
+}
+
+@media (min-width: 992px) {
+  .privacy__title-text {
+    font-size: 24px;
+  }
+}
+
+/* =========================================================
+   JUEGO TERMINADO - ESPECÍFICO
+   ========================================================= */
+
+.finished-game {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  width: 100%;
+  padding-top: 15px;
+}
+
+/* Bloque rojo central */
+.finished-game__badge {
+  width: 84px;
+  height: 168px;
+  background-color: #cd0000;
+  margin: 20px 0;
+  box-shadow: 0 4px 10px rgba(205, 0, 0, 0.15);
+}
+
+/* Información de puntuación */
+.finished-game__score {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.finished-game__score-label {
+  font-family: Avenir-Bold, Avenir, sans-serif;
+  font-size: 16px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  color: #cd0000;
+  margin-bottom: 5px;
+}
+
+.finished-game__score-value {
+  margin: 0;
+  font-family: Avenir-Bold, Avenir, sans-serif;
+  font-size: 72px;
+  font-weight: 900;
+  line-height: 1;
+  color: #000000;
+  letter-spacing: -1px;
+}
+
+.finished-game__score-unit {
+  font-family: Avenir, sans-serif;
+  font-size: 20px;
+  color: #000000;
+  margin-top: 2px;
+}
+
+/* Mensaje de agradecimiento */
+.finished-game__message {
+  max-width: 320px;
+  font-family: Avenir, sans-serif;
+  font-size: 16px;
+  line-height: 1.45;
+  color: #000000;
+  margin: 0 auto 35px auto;
+
+  strong {
+    font-family: Avenir-Bold, Avenir, sans-serif;
+    font-weight: bold;
+  }
+}
+
+/* Acciones */
+.finished-game__actions {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  margin-bottom: 40px;
+}
+
+.btn-inicio {
+  min-width: 195px;
+  height: 45px;
+  border-radius: 0;
+  font-family: Avenir-Bold, Avenir, sans-serif !important;
+  font-size: 16px;
+  font-weight: bold;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+}
+
+/* Overwrite Material flat button style */
+:host ::ng-deep button.btn-inicio.mat-mdc-flat-button,
+:host ::ng-deep button.btn-inicio.mat-mdc-unelevated-button {
+  background-color: #cd0000 !important;
+  color: #ffffff !important;
+  border-radius: 0 !important;
+
+  --mdc-filled-button-container-color: #cd0000;
+  --mdc-filled-button-label-text-color: #ffffff;
+}
+
+/* Responsive updates */
+@media (min-width: 768px) {
+  .finished-game {
+    padding-top: 25px;
+  }
+
+  .finished-game__badge {
+    width: 96px;
+    height: 192px;
+    margin: 25px 0;
+  }
+
+  .finished-game__score-value {
+    font-size: 80px;
+  }
+
+  .finished-game__message {
+    max-width: 400px;
+    font-size: 18px;
+  }
+}

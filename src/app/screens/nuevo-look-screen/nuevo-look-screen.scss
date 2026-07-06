@@ -1,0 +1,317 @@
+/* =========================================================
+   POLÍTICA DE PRIVACIDAD / BASE - NUEVO LOOK
+   ========================================================= */
+
+.privacy {
+  width: 100%;
+  min-height: 100vh;
+  background: #ffffff;
+}
+
+/* Drawer container */
+.privacy__drawer-container {
+  height: 100vh;
+  background: #ffffff;
+}
+
+/* Drawer */
+.privacy__drawer {
+  width: 85vw;
+  max-width: 340px;
+  border-right: 0;
+}
+
+/* Contenido principal */
+.privacy__content {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+}
+
+/* Body: scroll interno */
+.privacy__body {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: #ffffff;
+
+  /* Importante: evita “brincos” por márgenes colapsados */
+  display: flex;
+  flex-direction: column;
+}
+
+/* Contenedor centrado */
+.privacy__inner {
+  width: 100%;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 0 15px 22px 15px;
+}
+
+/* =========================================================
+   TÍTULO
+   ========================================================= */
+
+.privacy__title {
+  border-top: 1px solid rgba(122, 122, 122, 0.12);
+  padding: 18px 0 14px 0;
+}
+
+.privacy__title-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.privacy__title-line {
+  width: 4px;
+  height: 28px;
+  background: #cd0000;
+  flex: 0 0 auto;
+}
+
+.privacy__title-text {
+  margin: 0;
+  font-family: Avenir-Bold, Avenir, sans-serif;
+  font-size: 20px;
+  letter-spacing: 0;
+  color: #000;
+  text-transform: uppercase;
+}
+
+/* =========================================================
+   TEXTO (manteniendo tipografías originales)
+   ========================================================= */
+
+.privacy__content-text {
+  padding-top: 8px;
+}
+
+/* Respeta la tipografía del diseño original */
+.txt-inst {
+  margin: 0 0 14px 0;
+  text-align: justify;
+  font-family: Avenir, sans-serif;
+  font-size: 16px;
+  letter-spacing: 0px;
+  color: #000000;
+  opacity: 1;
+}
+
+/* Listas: mismas letras, sangría limpia */
+.privacy__content-text ul {
+  margin: 0 0 14px 18px;
+  padding: 0;
+}
+
+.privacy__content-text li {
+  margin-bottom: 8px;
+}
+
+/* Tablas (si su aviso trae tablas) */
+.privacy__content-text .table {
+  width: 100%;
+  border-collapse: collapse;
+
+  .head-table {
+    text-align: left;
+    font-family: Avenir, sans-serif;
+    font-size: 16px;
+    letter-spacing: 0px;
+    color: #000000;
+    text-transform: uppercase;
+    vertical-align: middle;
+  }
+
+  .tr-table {
+    text-align: left;
+    font-family: Avenir, sans-serif;
+    font-size: 14px;
+    letter-spacing: 0px;
+    color: #000000;
+  }
+}
+
+.privacy__content-text td {
+  vertical-align: middle;
+  height: 60px;
+}
+
+/* =========================================================
+   FOOTER FULL WIDTH
+   ========================================================= */
+
+.privacy__footer {
+  width: 100%;
+  margin-top: auto;
+  /* clave: empuja footer al fondo cuando hay poco contenido */
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (min-width: 768px) {
+  .privacy__drawer {
+    width: 360px;
+  }
+
+  .privacy__inner {
+    max-width: 1040px;
+  }
+
+  .privacy__title-text {
+    font-size: 22px;
+  }
+}
+
+@media (min-width: 992px) {
+  .privacy__title-text {
+    font-size: 24px;
+  }
+}
+
+/* =========================================================
+   NUEVO LOOK - ESPECÍFICO
+   ========================================================= */
+
+.look-section {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: 100%;
+  margin-top: 10px;
+}
+
+.look__grid {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30px;
+  width: 100%;
+  margin: 35px 0;
+}
+
+.look__card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 300px;
+  padding: 20px;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  background: #ffffff;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    border-color: rgba(205, 0, 0, 0.25);
+  }
+
+  &--selected {
+    border-color: #cd0000;
+    border-width: 1.5px;
+    box-shadow: 0 6px 18px rgba(205, 0, 0, 0.08);
+    
+    .look__card-name {
+      color: #cd0000;
+    }
+  }
+}
+
+.look__card-img-wrapper {
+  width: 100%;
+  height: 130px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.look__card-img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  transition: transform 0.3s ease;
+}
+
+.look__card:hover .look__card-img {
+  transform: scale(1.03);
+}
+
+.look__card-name {
+  font-family: Avenir-Bold, Avenir, sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: #000000;
+  text-align: center;
+  transition: color 0.3s ease;
+}
+
+/* Acciones */
+.look__actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 40px;
+  width: 100%;
+  margin-top: 25px;
+  margin-bottom: 45px;
+}
+
+.btn-omitir {
+  background: transparent;
+  border: none;
+  font-family: Avenir-Bold, Avenir, sans-serif;
+  font-size: 16px;
+  font-weight: bold;
+  letter-spacing: 0.8px;
+  color: #cd0000;
+  cursor: pointer;
+  padding: 10px 24px;
+  text-transform: uppercase;
+  transition: opacity 0.2s ease;
+
+  &:hover {
+    opacity: 0.85;
+  }
+}
+
+.btn-usar-lentes {
+  min-width: 180px;
+  height: 45px;
+  border-radius: 0;
+  font-family: Avenir-Bold, Avenir, sans-serif !important;
+  font-size: 16px;
+  font-weight: bold;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+}
+
+/* Material button overwrite */
+:host ::ng-deep button.btn-usar-lentes.mat-mdc-flat-button,
+:host ::ng-deep button.btn-usar-lentes.mat-mdc-unelevated-button {
+  background-color: #cd0000 !important;
+  color: #ffffff !important;
+  border-radius: 0 !important;
+
+  --mdc-filled-button-container-color: #cd0000;
+  --mdc-filled-button-label-text-color: #ffffff;
+}
+
+/* Responsive grid for tablets and desktops */
+@media (min-width: 768px) {
+  .look__grid {
+    flex-direction: row;
+    justify-content: center;
+    gap: 30px;
+  }
+
+  .look__card {
+    flex: 1;
+    max-width: 260px;
+  }
+}

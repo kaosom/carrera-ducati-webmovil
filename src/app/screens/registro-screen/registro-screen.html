@@ -26,19 +26,10 @@
         <div class="form-registro">
           <h1 class="title-login">Regístrate</h1>
 
-          <!-- ID de Usuario -->
-          <mat-form-field class="inputs-login" appearance="outline">
-            <mat-label>ID de usuario</mat-label>
-            <input [(ngModel)]="user.id_usuario" type="text" matInput placeholder="Ingresa ID de usuario (8 caracteres)" maxlength="8" (keypress)="alphaNumericOnly($event)">
-          </mat-form-field>
-          @if (errors.id_usuario) {
-          <div class="invalid-feedback">{{ errors.id_usuario }}</div>
-          }
-
           <!-- Nombre -->
           <mat-form-field class="inputs-login" appearance="outline">
             <mat-label>Nombre</mat-label>
-            <input [(ngModel)]="user.first_name" type="text" matInput placeholder="Ingresa nombre" (keypress)="textOnly($event)">
+            <input [(ngModel)]="user.first_name" type="text" matInput placeholder="Ingresa nombre">
           </mat-form-field>
           @if (errors.first_name) {
           <div class="invalid-feedback">{{ errors.first_name }}</div>
@@ -47,7 +38,7 @@
           <!-- Apellidos -->
           <mat-form-field class="inputs-login" appearance="outline">
             <mat-label>Apellidos</mat-label>
-            <input [(ngModel)]="user.last_name" type="text" matInput placeholder="Ingresa apellido" (keypress)="textOnly($event)">
+            <input [(ngModel)]="user.last_name" type="text" matInput placeholder="Ingresa apellido">
           </mat-form-field>
           @if (errors.last_name) {
           <div class="invalid-feedback">{{ errors.last_name }}</div>
@@ -74,84 +65,6 @@
           <div class="invalid-feedback">{{ errors.password }}</div>
           }
 
-          <!-- Confirmar Contraseña -->
-          <mat-form-field class="inputs-login" appearance="outline">
-            <mat-label>Confirmar contraseña</mat-label>
-            <input [(ngModel)]="user.confirm_password" [type]="inputType_2" matInput placeholder="Confirma contraseña">
-            <mat-icon matSuffix class="eye-icon" (click)="showConfirmPassword()">
-              {{ hide_2 ? 'visibility_off' : 'visibility' }}
-            </mat-icon>
-          </mat-form-field>
-          @if (errors.confirm_password) {
-          <div class="invalid-feedback">{{ errors.confirm_password }}</div>
-          }
-
-          <!-- CURP -->
-          <mat-form-field class="inputs-login" appearance="outline">
-            <mat-label>CURP</mat-label>
-            <input [(ngModel)]="user.curp" type="text" matInput placeholder="Ingresa CURP" maxlength="18" (keypress)="alphaNumericOnly($event)">
-          </mat-form-field>
-          @if (errors.curp) {
-          <div class="invalid-feedback">{{ errors.curp }}</div>
-          }
-
-          <!-- RFC -->
-          <mat-form-field class="inputs-login" appearance="outline">
-            <mat-label>RFC</mat-label>
-            <input [(ngModel)]="user.rfc" type="text" matInput placeholder="Ingresa RFC" maxlength="13" (keypress)="alphaNumericOnly($event)">
-          </mat-form-field>
-          @if (errors.rfc) {
-          <div class="invalid-feedback">{{ errors.rfc }}</div>
-          }
-
-          <!-- Grado de Estudios -->
-          <mat-form-field appearance="outline" class="inputs-login">
-            <mat-label>Grado de estudios</mat-label>
-            <mat-select [(ngModel)]="user.grado_estudios" name="grado_estudios">
-              @for (grado of gradosEstudios; track grado) {
-              <mat-option [value]="grado">
-                {{ grado }}
-              </mat-option>
-              }
-            </mat-select>
-          </mat-form-field>
-          @if (errors.grado_estudios) {
-          <div class="invalid-feedback">{{ errors.grado_estudios }}</div>
-          }
-
-          <!-- Dirección -->
-          <mat-form-field class="inputs-login" appearance="outline">
-            <mat-label>Dirección</mat-label>
-            <input [(ngModel)]="user.direccion" type="text" matInput placeholder="Ingresa dirección">
-          </mat-form-field>
-          @if (errors.direccion) {
-          <div class="invalid-feedback">{{ errors.direccion }}</div>
-          }
-
-          <!-- Estado -->
-          <mat-form-field appearance="outline" class="inputs-login">
-            <mat-label>Estado</mat-label>
-            <mat-select [(ngModel)]="user.estado" name="estado">
-              @for (estado of estados; track estado) {
-              <mat-option [value]="estado">
-                {{ estado }}
-              </mat-option>
-              }
-            </mat-select>
-          </mat-form-field>
-          @if (errors.estado) {
-          <div class="invalid-feedback">{{ errors.estado }}</div>
-          }
-
-          <!-- Ciudad -->
-          <mat-form-field class="inputs-login" appearance="outline">
-            <mat-label>Ciudad</mat-label>
-            <input [(ngModel)]="user.ciudad" type="text" matInput placeholder="Ingresa ciudad" (keypress)="textOnly($event)">
-          </mat-form-field>
-          @if (errors.ciudad) {
-          <div class="invalid-feedback">{{ errors.ciudad }}</div>
-          }
-
           <!-- Teléfono -->
           <mat-form-field class="inputs-login" appearance="outline">
             <mat-label>Teléfono</mat-label>
@@ -160,6 +73,15 @@
           </mat-form-field>
           @if (errors.telefono) {
           <div class="invalid-feedback">{{ errors.telefono }}</div>
+          }
+
+          <!-- Ciudad -->
+          <mat-form-field class="inputs-login" appearance="outline">
+            <mat-label>Ciudad</mat-label>
+            <input [(ngModel)]="user.ciudad" type="text" matInput placeholder="Ingresa ciudad">
+          </mat-form-field>
+          @if (errors.ciudad) {
+          <div class="invalid-feedback">{{ errors.ciudad }}</div>
           }
 
           <!-- Edad -->

@@ -23,19 +23,9 @@ export class RegistroScreen implements OnInit {
   /* Password */
   public hide_1 = true;
   public inputType_1: 'password' | 'text' = 'password';
-  public hide_2 = true;
-  public inputType_2: 'password' | 'text' = 'password';
 
-  /* Selects */
+  /* Edades */
   public edades: Array<{ value: number }> = [];
-  public gradosEstudios = ['Preparatoria', 'Licenciatura', 'Maestría', 'Doctorado'];
-  public estados = [
-    'Aguascalientes', 'Baja California', 'Baja California Sur', 'Campeche', 'Chiapas',
-    'Chihuahua', 'Ciudad de México', 'Coahuila', 'Colima', 'Durango', 'Estado de México',
-    'Guanajuato', 'Guerrero', 'Hidalgo', 'Jalisco', 'Michoacán', 'Morelos', 'Nayarit',
-    'Nuevo León', 'Oaxaca', 'Puebla', 'Querétaro', 'Quintana Roo', 'San Luis Potosí',
-    'Sinaloa', 'Sonora', 'Tabasco', 'Tamaulipas', 'Tlaxcala', 'Veracruz', 'Yucatán', 'Zacatecas'
-  ];
 
   constructor(
     private readonly usuariosService: UsuariosService,
@@ -83,29 +73,6 @@ export class RegistroScreen implements OnInit {
   public showPassword(): void {
     this.hide_1 = !this.hide_1;
     this.inputType_1 = this.hide_1 ? 'password' : 'text';
-  }
-
-  public showConfirmPassword(): void {
-    this.hide_2 = !this.hide_2;
-    this.inputType_2 = this.hide_2 ? 'password' : 'text';
-  }
-
-  public alphaNumericOnly(event: KeyboardEvent): boolean {
-    const charCode = event.key;
-    if (!/^[a-zA-Z0-9]+$/.test(charCode)) {
-      event.preventDefault();
-      return false;
-    }
-    return true;
-  }
-
-  public textOnly(event: KeyboardEvent): boolean {
-    const charCode = event.key;
-    if (!/^[a-zA-ZáéíóúÁÉÍÓÚñÑ\s]+$/.test(charCode)) {
-      event.preventDefault();
-      return false;
-    }
-    return true;
   }
 
 }

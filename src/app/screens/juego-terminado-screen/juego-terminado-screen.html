@@ -1,0 +1,69 @@
+<!-- Pantalla: Juego Terminado -->
+<section class="privacy" aria-label="Pantalla de Juego Terminado">
+
+  <mat-drawer-container class="privacy__drawer-container" autosize>
+
+    <!-- DRAWER -->
+    <mat-drawer #drawer class="privacy__drawer" mode="over" position="start" [opened]="drawerOpen"
+      (closedStart)="drawerOpen = false">
+      <app-left-sidebar [isLogin]="isLogin" (closeSidebar)="closeSidebar()"></app-left-sidebar>
+    </mat-drawer>
+
+    <!-- CONTENIDO -->
+    <mat-drawer-content class="privacy__content">
+
+      <!-- Header -->
+      <app-header-app (menuToggle)="toggleSidebar()"></app-header-app>
+
+      <!-- Body con scroll interno -->
+      <main class="privacy__body" role="main">
+
+        <!-- Contenido centrado -->
+        <div class="privacy__inner">
+
+          <!-- Título -->
+          <section class="privacy__title" aria-label="Título de la sección">
+            <div class="privacy__title-row">
+              <span class="privacy__title-line" aria-hidden="true"></span>
+              <h1 class="privacy__title-text">¡EXCELENTE CARRERA!</h1>
+            </div>
+          </section>
+
+          <!-- Contenido específico de Juego Terminado -->
+          <section class="finished-game" aria-label="Resultados del juego">
+            
+            <!-- Bloque rojo central -->
+            <div class="finished-game__badge" aria-hidden="true"></div>
+
+            <!-- Información de Puntos -->
+            <div class="finished-game__score">
+              <span class="finished-game__score-label">OBTUVISTE</span>
+              <h2 class="finished-game__score-value">{{ puntos }}</h2>
+              <span class="finished-game__score-unit">puntos</span>
+            </div>
+
+            <!-- Mensaje de agradecimiento -->
+            <p class="finished-game__message">
+              Gracias por participar, acumula más puntos y gana una increíble <strong>Ducati Scrambler.</strong>
+            </p>
+
+            <!-- Acciones -->
+            <div class="finished-game__actions">
+              <button mat-flat-button type="button" class="btn-inicio" (click)="irAlInicio()">
+                IR AL INICIO
+              </button>
+            </div>
+
+          </section>
+
+        </div>
+
+        <!-- Footer FULL WIDTH -->
+        <section class="privacy__footer" aria-label="Pie de página">
+          <app-footer-app [showLicensed]="true"></app-footer-app>
+        </section>
+
+      </main>
+    </mat-drawer-content>
+  </mat-drawer-container>
+</section>

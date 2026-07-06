@@ -1,0 +1,85 @@
+<!-- Pantalla: Nuevo Look -->
+<section class="privacy" aria-label="Pantalla de Nuevo Look">
+
+  <mat-drawer-container class="privacy__drawer-container" autosize>
+
+    <!-- DRAWER -->
+    <mat-drawer #drawer class="privacy__drawer" mode="over" position="start" [opened]="drawerOpen"
+      (closedStart)="drawerOpen = false">
+      <app-left-sidebar [isLogin]="isLogin" (closeSidebar)="closeSidebar()"></app-left-sidebar>
+    </mat-drawer>
+
+    <!-- CONTENIDO -->
+    <mat-drawer-content class="privacy__content">
+
+      <!-- Header -->
+      <app-header-app (menuToggle)="toggleSidebar()"></app-header-app>
+
+      <!-- Body con scroll interno -->
+      <main class="privacy__body" role="main">
+
+        <!-- Contenido centrado -->
+        <div class="privacy__inner">
+
+          <!-- Título -->
+          <section class="privacy__title" aria-label="Título de la sección">
+            <div class="privacy__title-row">
+              <span class="privacy__title-line" aria-hidden="true"></span>
+              <h1 class="privacy__title-text">NUEVO LOOK</h1>
+            </div>
+          </section>
+
+          <!-- Contenido específico de Nuevo Look -->
+          <section class="look-section" aria-label="Selección de lentes">
+            <p class="txt-inst">
+              ¿Quieres tener una idea de cómo verías si usarás unos increíbles Carrera Ducati?
+            </p>
+
+            <div class="look__grid">
+              <!-- CARD 1 -->
+              <div class="look__card" [class.look__card--selected]="selectedLentes === 'CARDUC 001/S'" (click)="selectLentes('CARDUC 001/S')">
+                <div class="look__card-img-wrapper">
+                  <img src="assets/images/lentes-ducati-1.png" alt="CARDUC 001/S" class="look__card-img">
+                </div>
+                <span class="look__card-name">CARDUC 001/S</span>
+              </div>
+
+              <!-- CARD 2 -->
+              <div class="look__card" [class.look__card--selected]="selectedLentes === 'CARDUC 002/S'" (click)="selectLentes('CARDUC 002/S')">
+                <div class="look__card-img-wrapper">
+                  <img src="assets/images/lentes-ducati-2.png" alt="CARDUC 002/S" class="look__card-img">
+                </div>
+                <span class="look__card-name">CARDUC 002/S</span>
+              </div>
+
+              <!-- CARD 3 -->
+              <div class="look__card" [class.look__card--selected]="selectedLentes === 'CARDUC 003/S'" (click)="selectLentes('CARDUC 003/S')">
+                <div class="look__card-img-wrapper">
+                  <img src="assets/images/lentes-ducati-3.png" alt="CARDUC 003/S" class="look__card-img">
+                </div>
+                <span class="look__card-name">CARDUC 003/S</span>
+              </div>
+            </div>
+
+            <!-- Acciones -->
+            <div class="look__actions">
+              <button type="button" class="btn-omitir" (click)="omitir()">
+                OMITIR
+              </button>
+              <button mat-flat-button type="button" class="btn-usar-lentes" (click)="usarLentes()">
+                USAR LENTES
+              </button>
+            </div>
+          </section>
+
+        </div>
+
+        <!-- Footer FULL WIDTH -->
+        <section class="privacy__footer" aria-label="Pie de página">
+          <app-footer-app [showLicensed]="true"></app-footer-app>
+        </section>
+
+      </main>
+    </mat-drawer-content>
+  </mat-drawer-container>
+</section>
