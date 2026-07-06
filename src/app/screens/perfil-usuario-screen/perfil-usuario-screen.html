@@ -1,0 +1,192 @@
+<!-- Pantalla: Perfil de Usuario -->
+<section class="profile" aria-label="Pantalla de Perfil de Usuario">
+
+  <mat-drawer-container class="profile__drawer-container" autosize>
+
+    <!-- DRAWER -->
+    <mat-drawer #drawer class="profile__drawer" mode="over" position="start" [opened]="drawerOpen"
+      (closedStart)="drawerOpen = false">
+      <app-left-sidebar [isLogin]="isLogin" (closeSidebar)="closeSidebar()"></app-left-sidebar>
+    </mat-drawer>
+
+    <!-- CONTENIDO -->
+    <mat-drawer-content class="profile__content">
+
+      <!-- Header -->
+      <app-header-app (menuToggle)="toggleSidebar()"></app-header-app>
+
+      <!-- Body con scroll interno -->
+      <main class="profile__body" role="main">
+
+        <!-- Contenido centrado -->
+        <div class="profile__inner">
+
+          <!-- Título -->
+          <section class="profile__title" aria-label="Título de la sección">
+            <div class="profile__title-row">
+              <span class="profile__title-line" aria-hidden="true"></span>
+              <h1 class="profile__title-text">MI PERFIL</h1>
+            </div>
+          </section>
+
+          <!-- Alerta de éxito al guardar -->
+          @if (showSuccessAlert) {
+            <div class="profile__alert profile__alert--success" role="alert">
+              <mat-icon>check_circle</mat-icon>
+              <span>¡Perfil actualizado con éxito! Los cambios se han guardado.</span>
+            </div>
+          }
+
+          <!-- Tarjeta Principal de Perfil (Avatar + Stats) -->
+          <div class="profile__card">
+            <div class="profile__card-avatar-section">
+              <div class="profile__avatar-container">
+                <div class="profile__avatar-circle">
+                  {{ getInitials() }}
+                </div>
+                <div class="profile__avatar-overlay">
+                  <mat-icon>photo_camera</mat-icon>
+                </div>
+              </div>
+              <div class="profile__user-info">
+                <h2 class="profile__user-name">{{ userProfile.first_name }} {{ userProfile.last_name }}</h2>
+                <span class="profile__user-role">{{ userProfile.rolEtiqueta }}</span>
+                <span class="profile__user-date">Registrado el {{ userProfile.fecha_registro | date:'dd/MM/yyyy' }}</span>
+              </div>
+            </div>
+
+            <!-- Stats de juego (Puntos / Ranking) -->
+            <div class="profile__stats-grid">
+              <div class="profile__stat-box">
+                <span class="profile__stat-label">PUNTOS ACUMULADOS</span>
+                <span class="profile__stat-value">3,600</span>
+                <span class="profile__stat-sub">Total acumulado</span>
+              </div>
+              <div class="profile__stat-box">
+                <span class="profile__stat-label">POSICIÓN RANKING</span>
+                <span class="profile__stat-value">#14</span>
+                <span class="profile__stat-sub">De todos los corredores</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Formulario de Información Personal -->
+          <div class="profile__form-card">
+            <h3 class="profile__form-title">Información Personal</h3>
+
+            <div class="profile__form-grid">
+              <!-- Nombre -->
+              <div class="profile__form-field">
+                <mat-form-field appearance="outline" class="profile__input">
+                  <mat-label>Nombre(s)</mat-label>
+                  <input [(ngModel)]="userProfile.first_name" type="text" matInput placeholder="Tu nombre">
+                </mat-form-field>
+                @if (errors.first_name) {
+                  <div class="invalid-feedback">{{ errors.first_name }}</div>
+                }
+              </div>
+
+              <!-- Apellidos -->
+              <div class="profile__form-field">
+                <mat-form-field appearance="outline" class="profile__input">
+                  <mat-label>Apellidos</mat-label>
+                  <input [(ngModel)]="userProfile.last_name" type="text" matInput placeholder="Tus apellidos">
+                </mat-form-field>
+                @if (errors.last_name) {
+                  <div class="invalid-feedback">{{ errors.last_name }}</div>
+                }
+              </div>
+
+              <!-- Correo (Read-only / Disabled) -->
+              <div class="profile__form-field">
+                <mat-form-field appearance="outline" class="profile__input">
+                  <mat-label>Correo Electrónico (No modificable)</mat-label>
+                  <input [value]="userProfile.email" type="email" matInput disabled>
+                </mat-form-field>
+              </div>
+
+              <!-- Teléfono -->
+              <div class="profile__form-field">
+                <mat-form-field appearance="outline" class="profile__input">
+                  <mat-label>Teléfono</mat-label>
+                  <input [(ngModel)]="userProfile.telefono" type="text" mask="(000) 000-0000" matInput placeholder="Ingresa teléfono">
+                </mat-form-field>
+                @if (errors.telefono) {
+                  <div class="invalid-feedback">{{ errors.telefono }}</div>
+                }
+              </div>
+
+              <!-- Estado -->
+              <div class="profile__form-field">
+                <mat-form-field appearance="outline" class="profile__input">
+                  <mat-label>Estado</mat-label>
+                  <input [(ngModel)]="userProfile.estado" type="text" matInput placeholder="Tu estado">
+                </mat-form-field>
+                @if (errors.estado) {
+                  <div class="invalid-feedback">{{ errors.estado }}</div>
+                }
+              </div>
+
+              <!-- Ciudad -->
+              <div class="profile__form-field">
+                <mat-form-field appearance="outline" class="profile__input">
+                  <mat-label>Ciudad</mat-label>
+                  <input [(ngModel)]="userProfile.ciudad" type="text" matInput placeholder="Tu ciudad">
+                </mat-form-field>
+                @if (errors.ciudad) {
+                  <div class="invalid-feedback">{{ errors.ciudad }}</div>
+                }
+              </div>
+
+              <!-- Edad -->
+              <div class="profile__form-field">
+                <mat-form-field appearance="outline" class="profile__input">
+                  <mat-label>Edad</mat-label>
+                  <mat-select [(ngModel)]="userProfile.edad" name="edad">
+                    @for (edad of edades; track edad.value) {
+                      <mat-option [value]="edad.value">
+                        {{ edad.value }} años
+                      </mat-option>
+                    }
+                  </mat-select>
+                </mat-form-field>
+                @if (errors.edad) {
+                  <div class="invalid-feedback">{{ errors.edad }}</div>
+                }
+              </div>
+
+              <!-- Código del corredor (Read-only) -->
+              <div class="profile__form-field">
+                <mat-form-field appearance="outline" class="profile__input">
+                  <mat-label>Código de Corredor</mat-label>
+                  <input [value]="userProfile.codigo" type="text" matInput disabled>
+                </mat-form-field>
+              </div>
+            </div>
+
+            <!-- Acciones de Formulario -->
+            <div class="profile__form-actions">
+              <button type="button" class="profile__btn-cancel" (click)="cancelarEdicion()" [disabled]="isLoading">
+                CANCELAR
+              </button>
+              <button mat-flat-button type="button" class="profile__btn-save" (click)="guardarCambios()" [disabled]="isLoading">
+                @if (isLoading) {
+                  <span>GUARDANDO...</span>
+                } @else {
+                  <span>GUARDAR CAMBIOS</span>
+                }
+              </button>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Footer FULL WIDTH -->
+        <section class="profile__footer" aria-label="Pie de página">
+          <app-footer-app pantalla="perfil-usuario"></app-footer-app>
+        </section>
+
+      </main>
+    </mat-drawer-content>
+  </mat-drawer-container>
+</section>

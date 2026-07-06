@@ -30,7 +30,6 @@
             "styles": [
               "node_modules/bootstrap/dist/css/bootstrap.min.css",
               "node_modules/bootstrap-icons/font/bootstrap-icons.css",
-
               "src/styles.scss"
             ],
             "scripts": [
@@ -104,5 +103,8 @@
         }
       }
     }
+  },
+  "cli": {
+    "analytics": "c81be320-3575-4999-9372-5c722e06b796"
   }
 }
